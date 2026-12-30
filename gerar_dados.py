@@ -1,7 +1,8 @@
 """Lê os relatórios 141 e 706 do Rodopar e a exportação SLA do Protocolo de notas e grava painel/dados.js, que o painel abre sozinho.
 
 As planilhas só são lidas, nunca alteradas. As regras estão na pasta docs.
-Arquivos usados: todo 141*.xls(x), 706*.xls(x) e sla*.csv da pasta dados ou desta pasta. O nome não importa depois do número: as colunas é que são
+Arquivos usados: todo 141*.xls(x), 706*.xls(x) e sla*.csv da pasta do SharePoint (pasta_bases em configuracao.json).
+Se uma base não estiver lá, vale a cópia da pasta dados ou desta pasta, com aviso. O nome não importa depois do número: as colunas é que são
 reconhecidas. O 706 pode vir no formato oficial (v11, .xls) ou na base anual tratada (.xlsx).
 """
 import csv
@@ -446,12 +447,18 @@ def carregar_protocolo(arquivos):
 
 def main():
     def achar(padrao, *tipos):
-        """Procura na pasta dados e na principal. O mesmo nome nas duas conta uma vez: vale o da pasta dados."""
-        por_nome = {a.name: a for pasta in (PASTA, PASTA / "dados") for a in pasta.glob(padrao) if a.suffix.lower() in tipos}
+        """Procura no SharePoint. Só quando a base não está lá usa as pastas deste computador, para não misturar versões."""
+        serve = lambda a: a.suffix.lower() in tipos and not a.name.startswith("~")
+        sharepoint = Path.home() / CFG["pasta_bases"]
+        if achados := sorted(a for a in sharepoint.rglob(padrao) if a.is_file() and serve(a)):
+            return achados
+        por_nome = {a.name: a for pasta in (PASTA, PASTA / "dados") for a in pasta.glob(padrao) if serve(a)}
+        if por_nome:
+            print(f"AVISO: não achei {padrao} no SharePoint. Usei a cópia deste computador, que pode estar desatualizada.")
         return [por_nome[n] for n in sorted(por_nome)]
     a141, a706 = achar("141*", ".xls", ".xlsx"), achar("706*", ".xls", ".xlsx")
     if not a141 or not a706:
-        raise SystemExit("Coloque na pasta dados pelo menos um relatório 141 e um 706.")
+        raise SystemExit("Coloque no SharePoint pelo menos um relatório 141 e um 706.")
     sla = achar("sla*.csv", ".csv")
     print("Lendo:", *[a.name for a in a141 + a706 + sla], sep="\n  ")
     itens, os_ = carregar(a141, a706)

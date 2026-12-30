@@ -1,4 +1,5 @@
 {
+  "pasta_bases": "OneDrive - Transmaroni/ProTech - Manutenção Corporativa - Documentos/Indicadores de Manutenção 2026/00 - Bases gerais",
   "_leia_me": "Este arquivo é o único que precisa ser editado à mão. Para informar uma meta, preencha 'valor' (número) no indicador do departamento e rode o Atualizar painel.bat. Metas são de 2027.",
 
   "escopo": {
@@ -59,7 +60,7 @@
       "situacao": "existe",
       "quem": "Gestão do Portal",
       "precisa": "Exportação com abertura, aceite, departamento, veículo carregado ou vazio, fechamento e data de entrega, desde janeiro de 2026.",
-      "hoje": "O Portal já exporta essas colunas. Falta trazer o arquivo para esta pasta."
+      "hoje": "O Portal já exporta essas colunas. Falta colocar o arquivo na pasta do SharePoint."
     },
     "ponto": {
       "nome": "Ponto Sênior · horas extras aprovadas",
@@ -72,7 +73,7 @@
       "nome": "Protocolo de notas · exportação SLA",
       "situacao": "parcial",
       "quem": "Amanda Lima Soares",
-      "precisa": "Exportação SLA todo mês, depois do último dia, com o nome sla-AAAA-MM-DD.csv nesta pasta.",
+      "precisa": "Exportação SLA todo mês, depois do último dia, com o nome sla-AAAA-MM-DD.csv na pasta do SharePoint.",
       "hoje": "Exportação de 29/12, com notas desde 17/11/2026. Já em uso em Sinistros. Os outros departamentos serão ligados um por vez."
     },
     "inventario": {

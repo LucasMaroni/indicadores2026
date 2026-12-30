@@ -32,7 +32,7 @@ São 7 indicadores com dados, de 43 previstos. Os outros aparecem no painel como
 
 **Todo mês**
 
-1. Coloque as extrações do 141, do 706 e do SLA na pasta [dados](dados/LEIA-ME.md).
+1. Coloque as extrações do 141, do 706 e do SLA no SharePoint: `ProTech - Manutenção Corporativa` > `Indicadores de Manutenção 2026` > `00 - Bases gerais`. O OneDrive traz os arquivos para o computador.
 2. Dê dois cliques em `Atualizar painel.bat`. Leva cerca de 1 minuto.
 3. Leia os avisos da tela preta. O painel abre sozinho no fim.
 
@@ -47,7 +47,7 @@ Para só consultar neste computador, abra `painel/index.html`.
 ├── configuracao.json        Metas, setores, tarefas e textos. É o único arquivo para editar à mão
 ├── gerar_dados.py           Lê as três bases e faz as contas
 ├── requirements.txt         Bibliotecas do Python
-├── dados/                   Extrações do 141, 706 e SLA (não sobem)
+├── dados/                   Reserva local das extrações (não sobem)
 ├── painel/                  O site
 │   ├── index.html
 │   ├── estilo.css

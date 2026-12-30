@@ -45,7 +45,7 @@ O leitor está em `gerar_dados.py` (função `ler_706`). Ele reconhece as coluna
 
 ## 4. Extração mensal
 
-- Extrair o v11 do dia 01 ao último dia do mês e salvar na pasta `dados` com o nome começando por `706`.
+- Extrair o v11 do dia 01 ao último dia do mês e salvar no SharePoint, em `706 - Ordens de serviço`, com o nome começando por `706`.
 - Extrair o 141 do mesmo período, com o nome começando por `141`.
 - A ficha define a data de corte no dia 05 do mês seguinte.
 - O.S. de meses anteriores que foram fechadas depois só se atualizam se o período delas for extraído de novo.

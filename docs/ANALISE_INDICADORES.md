@@ -119,7 +119,7 @@ Antes de julho os setores do Rodopar eram outros, por isso o painel mostra esses
 | `painel/casos/` | Listas de notas e O.S. que abrem ao clicar nos números. Têm placas e fornecedores: uso interno |
 | `Layout-Indicadores-Manutencao.md` | Padrão visual e de interação do portal, seguido pelo painel |
 | `sla-AAAA-MM-DD.csv` | Exportação SLA do Protocolo de notas. Pode haver mais de uma: vale a mais nova para cada nota |
-| `Atualizar painel.bat` | Lê as extrações da pasta `dados` e atualiza o painel |
+| `Atualizar painel.bat` | Lê as extrações do SharePoint e atualiza o painel |
 | `configuracao.json` | Metas, setores, responsáveis e bases. É o único arquivo para editar à mão |
 | `gerar_dados.py` | Leitura do 141 e do 706 e os cálculos |
 | `LEITURA_706.md` e `LEITURA_141_RESUMO_NOTAS_FISCAIS.md` | Regras de leitura de cada relatório |
