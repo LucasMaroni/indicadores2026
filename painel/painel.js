@@ -83,6 +83,7 @@
 
   /* ───────── Ícones (Layout-Indicadores-Manutencao.md, seção 6) ───────── */
   const ICONES = {
+    fechar: ["M6 6l12 12M18 6L6 18"],
     calculo: ["M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z", "M12 11.2v5", "M12 7.8v.1"],
     custo: ["M5 19v-5M9.7 19V9.5M14.3 19V5M19 19v-7"],
     tempo: ["M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z", "M12 7.6V12l3 1.9"],
@@ -216,14 +217,13 @@
     const reais = v => "R$ " + n(v), num = v => i.un === "R$" ? reais(v) : n(v) + " " + i.un;
     const termo = (v, nome, cor) => el("div", { class: "termo" + (cor ? " termo--" + cor : "") }, el("b", null, v), el("span", null, nome)), sinal = x => el("i", null, x);
     return [
-      s.grupos && el("div", { class: "conta" }, s.grupos.flatMap(([g, v], k) => [k > 0 && sinal("+"), termo(reais(v), g)]), sinal("="), termo(num(s.num), i.partes[0])),
+      s.grupos && el("div", { class: "conta" }, s.grupos.flatMap(([g, v], k) => [k > 0 && sinal("+"), termo(reais(v), g)]), sinal("="), termo(num(s.num), i.partes[0], "total")),
       el("div", { class: "conta" }, termo(num(s.num), i.partes[0]), sinal("÷"), termo(n(s.den), rotuloDivisor(i)), sinal("="), termo(valor(i, s.v), "Resultado", "final")),
     ];
   }
   function abrir(i, dep) {
     const f = D.fontes[i.fonte], bloco = (t, ...c) => [el("h3", null, t), ...c], meses = temBase(i) ? comparaveis(i) : [];
-    const partes = [el("header", null, el("div", null, el("h2", { id: "detalhe-titulo" }, i.nome), el("p", null, "Como é calculado · " + dep.nome)),
-      el("button", { class: "fechar", type: "button", ao: { click: () => caixa.close() } }, "Fechar"))];
+    const botao = (classe, ...c) => el("button", { class: classe, type: "button", ao: { click: () => caixa.close() } }, ...c), partes = [];
     if (temBase(i)) {
       // O exemplo é o que está na tela. Sem dado no mês, ou no Geral feito pela média dos meses, usa o último mês fechado
       const tela = doMes(i, estado.mes), s = tela && !tela.por_mes ? tela : meses[meses.length - 1];
@@ -241,9 +241,11 @@
         bloco("Base que falta", el("p", null, f.nome)), bloco("O que precisa vir", el("p", null, f.precisa)),
         bloco("O que existe hoje", el("p", null, f.hoje)), bloco("Com quem falar", el("p", null, f.quem)));
     }
-    caixa.replaceChildren(...partes.flat().filter(Boolean));
+    caixa.replaceChildren(
+      el("header", null, el("div", null, el("h2", { id: "detalhe-titulo" }, i.nome), el("p", null, (temBase(i) ? "Como é calculado · " : "O que falta · ") + dep.nome)), botao("fechar", icone("fechar"), "Fechar")),
+      el("div", { class: "calc__corpo", tabindex: "0" }, partes.flat().filter(Boolean)),
+      el("footer", null, botao("fechar fechar--principal", "Entendi"), botao("fechar", "Fechar")));
     caixa.showModal();
-    caixa.scrollTop = 0;
   }
   caixa.addEventListener("click", e => { if (e.target === caixa) caixa.close(); });
 
