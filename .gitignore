@@ -1,9 +1,7 @@
-# Dados da empresa: nunca sobem (placas, fornecedores, valores, nomes e e-mails)
+# Extrações e fichas: nunca sobem. Os dados do painel (painel/dados.js e painel/casos) sobem, porque o site precisa deles
 *.xls
 *.xlsx
 *.csv
-painel/dados.js
-painel/casos/
 FICHAS DOS INDICADORES/
 
 # Gerados pelo computador

@@ -1,8 +1,8 @@
 # Indicadores de Manutenção 2026
 
-Painel web dos indicadores de manutenção, separado por departamento. Abre no navegador, sem servidor e sem internet.
+Painel web dos indicadores de manutenção, separado por departamento. Site: https://lucasmaroni.github.io/indicadores2026/
 
-> **Uso interno.** As planilhas e os dados do painel não ficam neste repositório.
+> **Atenção:** o repositório e o site são públicos, com os dados do painel (placas, fornecedores e valores). As planilhas e o SLA nunca sobem.
 
 ## Bases usadas hoje
 
@@ -36,7 +36,9 @@ São 7 indicadores com dados, de 43 previstos. Os outros aparecem no painel como
 2. Dê dois cliques em `Atualizar painel.bat`. Leva cerca de 1 minuto.
 3. Leia os avisos da tela preta. O painel abre sozinho no fim.
 
-Para só consultar, abra `painel/index.html`.
+4. Envie as mudanças da pasta `painel` para o GitHub (commit e push). O site se atualiza sozinho em poucos minutos.
+
+Para só consultar neste computador, abra `painel/index.html`.
 
 ## Estrutura
 
@@ -51,9 +53,10 @@ Para só consultar, abra `painel/index.html`.
 │   ├── estilo.css
 │   ├── painel.js
 │   ├── logo.png
-│   ├── dados.js             Gerado (não sobe)
-│   └── casos/               Listas por departamento, geradas (não sobem)
+│   ├── dados.js             Gerado, com os números do site
+│   └── casos/               Listas por departamento, geradas
 ├── docs/                    Regras de leitura, análise e padrão visual
+├── .github/workflows/       Publica o site a cada envio
 └── testes/                  Conferência automática das telas
 ```
 
