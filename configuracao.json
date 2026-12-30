@@ -1,0 +1,286 @@
+{
+  "_leia_me": "Este arquivo é o único que precisa ser editado à mão. Para informar uma meta, preencha 'valor' (número) no indicador do departamento e rode o Atualizar painel.bat. Metas são de 2027.",
+
+  "escopo": {
+    "filial": 1,
+    "placas_internas": ["RAM2021"],
+    "setores_valem_desde": "2026-07",
+    "motivo_setores": "Até junho de 2026 boa parte das O.S. estava no setor Manutenção Corporativa. A divisão atual por setor só ficou completa em julho."
+  },
+
+  "setores": {
+    "MANUTENCAO CARRETAS": "carretas",
+    "MANUTENCAO EXTERNA CONCESSIONARIAS": "concessionarias",
+    "CWS SCANIA": "preventivas",
+    "REVISOES CAMINHOES CONCESSIONARIAS": "preventivas",
+    "MANUTENCAO TACOGRAFOS": "preventivas",
+    "MANUTENCAO EXTERNA S.O.S": "sos",
+    "SINISTRO": "sinistros",
+    "OFICINA INTERNA": "oficina",
+    "PERIFERICOS": "perifericos",
+    "CHECK LIST": "checklist",
+    "MANUTENCAO CORPORATIVA": null,
+    "MANUTENCAO EXTERNA OUTRAS OFICINAS": null,
+    "MANUTENCAO DE THERMO KING": null,
+    "AVARIA": null,
+    "LOCACAO": null,
+    "SEMI-NOVOS": null,
+    "ALMOXARIFADO OFICINA": null,
+    "BORRACHARIA": null,
+    "CONDUCAO DA FROTA": null,
+    "CONTROLE DE ESTOQUE": null,
+    "LAVAGEM": null,
+    "OPERACIONAL - CONTROLE DE ATIVOS": null,
+    "SUPRIMENTOS": null,
+    "TENDA MERCEDES": null
+  },
+
+  "tipo_por_marca": {
+    "caminhao": ["SCANIA", "VOLVO", "MERCEDES BENZ", "IVECO", "VOLKSWAGEN"],
+    "carreta": ["FACCHINI", "RANDON", "FOLLE", "IBIPORA", "RHODOSS", "THERMOSARA"],
+    "leve": ["FIAT", "FORD"]
+  },
+  "tipo_por_chassi": {
+    "caminhao": ["9BS", "9BV", "9BM", "93Z", "953", "93K", "8AC", "9BW", "YV2"],
+    "carreta": ["94B", "9AD", "9A9", "955", "979", "233", "9EP", "943"],
+    "leve": ["9BD", "165", "93Y"]
+  },
+
+  "fontes": {
+    "rodopar": {
+      "nome": "Rodopar · relatórios 141 e 706",
+      "situacao": "pronta",
+      "quem": "PCM",
+      "precisa": "Extração mensal dos dois relatórios, de 01 até o último dia do mês.",
+      "hoje": "706 de janeiro a dezembro (dezembro até o dia 29). 141 de janeiro a novembro: falta o de dezembro."
+    },
+    "portal": {
+      "nome": "Portal de Disponibilidade · exportação de Ocorrências",
+      "situacao": "existe",
+      "quem": "Gestão do Portal",
+      "precisa": "Exportação com abertura, aceite, departamento, veículo carregado ou vazio, fechamento e data de entrega, desde janeiro de 2026.",
+      "hoje": "O Portal já exporta essas colunas. Falta trazer o arquivo para esta pasta."
+    },
+    "ponto": {
+      "nome": "Ponto Sênior · horas extras aprovadas",
+      "situacao": "falta",
+      "quem": "RH",
+      "precisa": "Total mensal de horas extras (50% e 100%) por departamento, sem nomes. Janeiro a dezembro de 2026, para também calcular a meta.",
+      "hoje": "Nenhum arquivo encontrado."
+    },
+    "protocolo": {
+      "nome": "Protocolo de notas · exportação SLA",
+      "situacao": "parcial",
+      "quem": "Amanda Lima Soares",
+      "precisa": "Exportação SLA todo mês, depois do último dia, com o nome sla-AAAA-MM-DD.csv nesta pasta.",
+      "hoje": "Exportação de 29/12, com notas desde 17/11/2026. Já em uso em Sinistros. Os outros departamentos serão ligados um por vez."
+    },
+    "inventario": {
+      "nome": "Inventário mensal de estoque",
+      "situacao": "falta",
+      "quem": "Responsável de cada estoque",
+      "precisa": "Contagem mensal de 50 itens (25 do controle para o físico e 25 do físico para o controle), com local, item, saldo e contagem.",
+      "hoje": "Nenhum arquivo encontrado. A ficha informa que não há histórico em 2026."
+    },
+    "revisoes": {
+      "nome": "Planilhas de revisões e tacógrafos",
+      "situacao": "parcial",
+      "quem": "Carlos Cipriano e José Carlos",
+      "precisa": "Foto do último dia de cada mês, com placa e status (Vencida ou Crítica).",
+      "hoje": "Existe a planilha Revisões Pendentes de caminhões e tacógrafos (cópia de novembro). Não encontrei a de carretas."
+    },
+    "checklist": {
+      "nome": "Check-lists e abastecimentos do posto interno",
+      "situacao": "parcial",
+      "quem": "Antônio Rinaldo",
+      "precisa": "Check-lists e abastecimentos com placa, data e hora, e a jornada da equipe definida.",
+      "hoje": "Existe o relatório de abastecimentos, com posto e hora do lançamento. Faltam a lista de check-lists e a jornada da equipe."
+    },
+    "rastreamento": {
+      "nome": "Sistemas de rastreamento e de câmeras",
+      "situacao": "parcial",
+      "quem": "Mirella Trincade",
+      "precisa": "Lista do último dia útil do mês com todos os veículos equipados e a situação de cada equipamento.",
+      "hoje": "Existe a lista de câmeras com problema. Falta o total de equipamentos instalados."
+    }
+  },
+
+  "modelos": {
+    "custo": {
+      "simples": "Somamos as notas de peças e serviços das O.S. do departamento e dividimos pela quantidade de veículos que tiveram O.S. no mês.",
+      "nao_entra": "O.S. canceladas, veículos de locação e placas de uso interno.",
+      "nome": "Custo médio de manutenção", "fonte": "rodopar", "un": "R$", "sentido": "menor",
+      "meta": {"valor": null, "txt": "Orçamento 2027, valor a informar"},
+      "formula": "Notas de peças e serviços lançadas no mês para as O.S. do departamento ÷ veículos da frota com O.S. do departamento no mês",
+      "acumulado": "Média simples dos meses"
+    },
+    "custo_tarefa": {
+      "simples": "Somamos as notas com tarefa de sinistro (relatório 141) e dividimos pela quantidade de O.S. do setor SINISTRO (relatório 706).",
+      "nao_entra": "Carretas e O.S. canceladas.",
+      "nome": "Custo médio de manutenção", "fonte": "rodopar", "un": "R$", "sentido": "menor",
+      "meta": {"valor": null, "txt": "Orçamento 2027, valor a informar"},
+      "formula": "",
+      "acumulado": "Valor total do período ÷ quantidade de sinistros do período"
+    },
+    "tempo_os": {
+      "simples": "Somamos os dias que cada O.S. de sinistro ficou aberta e dividimos pela quantidade de O.S.",
+      "nao_entra": "Carretas e O.S. canceladas. A O.S. que passa para o mês seguinte conta só até o último dia do mês em que abriu.",
+      "nome": "Tempo médio de manutenção", "fonte": "rodopar", "un": "dias", "sentido": "menor",
+      "meta": {"valor": null, "txt": "Valor a informar"},
+      "formula": "Dias entre a abertura e o fechamento das O.S. do setor SINISTRO abertas no mês ÷ quantidade dessas O.S. A O.S. que passa do mês conta até o último dia dele. Carretas e O.S. canceladas não contam",
+      "acumulado": "Dias do período ÷ quantidade de sinistros do período"
+    },
+    "interrupcao": {
+      "nome": "Tempo médio de interrupção", "fonte": "portal", "un": "h", "sentido": "menor",
+      "meta": {"valor": null, "txt": "20% abaixo da média de 2026"},
+      "formula": "Horas da primeira tratativa até a devolução à operação, sem o deslocamento da manobra ÷ atendimentos fechados no mês",
+      "acumulado": "Média simples dos meses"
+    },
+    "tratativa": {
+      "nome": "Tempo médio de primeira tratativa", "fonte": "portal", "un": "min", "sentido": "menor",
+      "meta": {"valor": null, "txt": "≤ 10 min carregado e ≤ 20 min vazio"},
+      "formula": "Minutos entre a abertura do chamado e o aceite, a recusa ou a transferência ÷ chamados tratados no mês",
+      "acumulado": "Recalculado com os totais do ano"
+    },
+    "horas_extras": {
+      "nome": "Horas extras", "fonte": "ponto", "un": "h", "sentido": "menor",
+      "meta": {"valor": null, "txt": "Redução sobre a média de 2026, valor a informar"},
+      "formula": "Soma das horas extras de 50% e 100% aprovadas dos colaboradores CLT do departamento",
+      "acumulado": "Soma dos meses"
+    },
+    "notas": {
+      "simples": "Somamos os dias entre a nota chegar para o gestor e sair assinada e dividimos pela quantidade de notas assinadas.",
+      "nao_entra": "Notas que ainda esperam assinatura. Elas contam no mês em que forem assinadas.",
+      "nome": "Tempo de análise e assinatura de notas", "fonte": "protocolo", "un": "dias", "sentido": "menor",
+      "meta": {"valor": 3, "txt": "≤ 3 dias"},
+      "formula": "Dias corridos entre a chegada da nota para assinatura do gestor e a saída dela assinada ÷ quantidade de notas assinadas no mês. A nota que ainda espera assinatura entra no mês em que for assinada, com o tempo total",
+      "acumulado": "Dias de todas as notas do período ÷ quantidade de notas assinadas no período"
+    },
+    "estoque": {
+      "nome": "Acuracidade de estoque", "fonte": "inventario", "un": "%", "sentido": "menor",
+      "meta": {"valor": 5, "txt": "≤ 5% de divergência"},
+      "formula": "Itens com divergência ÷ 50 itens verificados no inventário do mês",
+      "acumulado": "Recalculado com os totais do ano"
+    },
+    "plano": {
+      "nome": "Aderência do plano preventivo", "fonte": "revisoes", "un": "veículos", "sentido": "menor",
+      "meta": {"valor": null, "txt": ""},
+      "formula": "Quantidade de veículos com revisão vencida e crítica no último dia do mês",
+      "acumulado": "Média simples dos meses"
+    },
+    "adesao_checklist": {
+      "nome": "Taxa de adesão de check-list", "fonte": "checklist", "un": "%", "sentido": "maior",
+      "meta": {"valor": 90, "txt": "≥ 90%"},
+      "formula": "Cavalos com check-list ÷ cavalos abastecidos no posto interno, na jornada da equipe",
+      "acumulado": "Recalculado com os totais do ano"
+    },
+    "funcionalidade": {
+      "nome": "Funcionalidade de periféricos", "fonte": "rastreamento", "un": "%", "sentido": "maior",
+      "meta": {"valor": 97, "txt": "≥ 97% em funcionamento"},
+      "formula": "Equipamentos em perfeito funcionamento ÷ equipamentos instalados, no último dia útil do mês",
+      "acumulado": "Recalculado com os totais do ano"
+    }
+  },
+
+  "departamentos": [
+    {
+      "id": "carretas", "nome": "Carretas", "responsavel": "José Carlos",
+      "indicadores": [
+        {"modelo": "custo"},
+        {"modelo": "interrupcao"},
+        {"modelo": "tratativa"},
+        {"modelo": "horas_extras"},
+        {"modelo": "notas"},
+        {"id": "estoque_louveira", "modelo": "estoque", "nome": "Acuracidade de estoque · Louveira"},
+        {"id": "estoque_km18", "modelo": "estoque", "nome": "Acuracidade de estoque · Fornecedor KM 18"},
+        {"modelo": "plano", "nome": "Aderência do plano preventivo de carretas", "meta": {"valor": null, "txt": "≤ 50 vencidas e ≤ 5 críticas"}}
+      ]
+    },
+    {
+      "id": "checklist", "nome": "Check-list", "responsavel": "Antônio Rinaldo",
+      "indicadores": [
+        {"modelo": "adesao_checklist"},
+        {"modelo": "horas_extras"}
+      ]
+    },
+    {
+      "id": "concessionarias", "nome": "Concessionárias", "responsavel": "Flávio Marcante",
+      "indicadores": [
+        {"modelo": "custo"},
+        {"modelo": "interrupcao", "formula": "Horas da primeira tratativa até a devolução à operação, sem o deslocamento da manobra e sem recondicionamento de motor ÷ atendimentos fechados no mês"},
+        {"modelo": "tratativa"},
+        {"modelo": "horas_extras"},
+        {"modelo": "notas"}
+      ]
+    },
+    {
+      "id": "oficina", "nome": "Oficina e Estoque", "responsavel": "Ruberval Tamarindo",
+      "indicadores": [
+        {"modelo": "interrupcao"},
+        {"modelo": "tratativa"},
+        {"modelo": "estoque"},
+        {"modelo": "horas_extras"},
+        {"modelo": "notas"}
+      ]
+    },
+    {
+      "id": "perifericos", "nome": "Periféricos", "responsavel": "Mirella Trincade",
+      "indicadores": [
+        {"id": "func_rastreamento", "modelo": "funcionalidade", "nome": "Funcionalidade do rastreamento"},
+        {"id": "func_cameras", "modelo": "funcionalidade", "nome": "Funcionalidade das câmeras"},
+        {"modelo": "interrupcao"},
+        {"modelo": "tratativa"},
+        {"modelo": "estoque"},
+        {"modelo": "horas_extras"},
+        {"modelo": "notas"}
+      ]
+    },
+    {
+      "id": "preventivas", "nome": "Preventivas", "responsavel": "Carlos Cipriano", "so_caminhoes": true,
+      "indicadores": [
+        {"modelo": "custo", "nao_entra": "Carretas, veículos leves, O.S. canceladas, veículos de locação e placas de uso interno."},
+        {"id": "plano_caminhoes", "modelo": "plano", "nome": "Aderência do plano preventivo de caminhões", "meta": {"valor": null, "txt": "≤ 40 vencidas e ≤ 1 crítica"}},
+        {"id": "plano_tacografos", "modelo": "plano", "nome": "Aderência da aferição de tacógrafos", "meta": {"valor": null, "txt": "≤ 40 vencidas e ≤ 1 crítica"}, "formula": "Quantidade de veículos com aferição vencida e crítica no último dia do mês"},
+        {"modelo": "interrupcao"},
+        {"modelo": "tratativa"},
+        {"modelo": "horas_extras"},
+        {"modelo": "notas"}
+      ]
+    },
+    {
+      "id": "sos", "nome": "S.O.S", "responsavel": "Dilton Dantas",
+      "indicadores": [
+        {"modelo": "custo"},
+        {"modelo": "interrupcao"},
+        {"modelo": "tratativa"},
+        {"modelo": "horas_extras"},
+        {"modelo": "notas"}
+      ]
+    },
+    {
+      "id": "sinistros", "nome": "Sinistros", "responsavel": "Wesley Duarte Assumpção",
+      "indicadores": [
+        {
+          "id": "custo", "modelo": "custo_tarefa",
+          "formula": "Valor total das notas do 141 com TAREFA de sinistro, lançadas no mês ÷ quantidade de O.S. do setor SINISTRO no 706, abertas no mês. Carretas e O.S. canceladas não contam",
+          "tarefas": {
+            "1.960": "Peças",
+            "3.478": "Peças",
+            "3.595": "Serviços"
+          },
+          "tarefas_fora": {
+            "3.527": "Locação (TKS)",
+            "3.528": "Locação (TKS)",
+            "1.958": "Obras e reformas prediais",
+            "3.832": "Avaria de carga cobrada por clientes",
+            "3.869": "Reposição de peças por furto",
+            "2.537": "Avaria"
+          }
+        },
+        {"modelo": "tempo_os"},
+        {"modelo": "notas", "gestor_protocolo": "WESLEY ASSUMÇÃO"},
+        {"modelo": "horas_extras"}
+      ]
+    }
+  ]
+}
